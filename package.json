@@ -1,0 +1,14 @@
+{
+  "name": "snoozyvisuals-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SnoozyVisuals — cozy winter visual site for Minecraft",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/js/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

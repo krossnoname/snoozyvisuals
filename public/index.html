@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SnoozyVisuals — зимний визуал для Minecraft</title>
+<meta name="description" content="SnoozyVisuals — бесплатный клиентский мод для Minecraft 1.21.4 на Fabric. ClickGUI, HUD, четыре темы, снегопад и FPS Boost. Скачать, документация, отзывы и обновления.">
+<meta name="theme-color" content="#050506">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#view">Перейти к содержимому</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
+<div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop-grid"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <canvas id="snow" class="snow"></canvas>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" data-link aria-label="SnoozyVisuals — на главную">
+      <span class="brand-icon"><img src="/assets/icon.png" alt=""></span>
+      <span class="brand-copy"><b>SnoozyVisuals</b><small>cozy minecraft visuals</small></span>
+    </a>
+
+    <nav class="nav" id="desktopNav" aria-label="Основная навигация">
+      <a href="/" data-link data-nav="home">Главная</a>
+      <a href="/features" data-link data-nav="features">Возможности</a>
+      <a href="/download" data-link data-nav="download">Скачать</a>
+      <a href="/docs" data-link data-nav="docs">Документация</a>
+      <a href="/changelog" data-link data-nav="changelog">Обновления</a>
+      <a href="/community" data-link data-nav="community">Сообщество</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="version-chip"><i></i>v1.0.0 · fabric</span>
+      <a class="btn btn-primary btn-sm header-download" href="/download" data-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Скачать
+      </a>
+      <button class="account-btn" id="accountBtn" type="button" aria-label="Аккаунт">
+        <span class="avatar" id="avatar">?</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-head">
+    <span class="mobile-menu-title">Меню</span>
+    <button class="icon-btn" id="mobileClose" type="button" aria-label="Закрыть меню">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <a href="/" data-link data-nav="home">Главная</a>
+    <a href="/features" data-link data-nav="features">Возможности</a>
+    <a href="/download" data-link data-nav="download">Скачать</a>
+    <a href="/docs" data-link data-nav="docs">Документация</a>
+    <a href="/changelog" data-link data-nav="changelog">Обновления</a>
+    <a href="/community" data-link data-nav="community">Сообщество</a>
+    <a href="/account" data-link data-nav="account">Личный кабинет</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <span class="version-chip"><i></i>v1.0.0 · fabric 1.21.4</span>
+  </div>
+</div>
+<div class="menu-scrim" id="menuScrim" hidden></div>
+
+<main id="view" tabindex="-1">
+  <div class="boot">
+    <div class="boot-logo"><img src="/assets/icon.png" alt=""></div>
+    <div class="boot-title">SnoozyVisuals</div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-sub">загружаем зимнюю ночь</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" data-link>
+        <span class="brand-icon"><img src="/assets/icon.png" alt=""></span>
+        <span class="brand-copy"><b>SnoozyVisuals</b><small>cozy minecraft visuals</small></span>
+      </a>
+      <p>Уютный визуальный мод для Minecraft. Только внешний вид — без читов и влияния на геймплей.</p>
+      <div class="footer-tags">
+        <span>Fabric 1.21.4</span><span>Java 21</span><span>MIT</span><span>v1.0.0</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <b>Сайт</b>
+      <a href="/features" data-link>Возможности</a>
+      <a href="/download" data-link>Скачать</a>
+      <a href="/changelog" data-link>Обновления</a>
+      <a href="/docs" data-link>Документация</a>
+    </div>
+    <div class="footer-col">
+      <b>Сообщество</b>
+      <a href="/community" data-link>Отзывы</a>
+      <a href="/account" data-link>Личный кабинет</a>
+      <a href="/admin" data-link>Админ-панель</a>
+      <a href="/docs#faq" data-link>FAQ</a>
+    </div>
+    <div class="footer-col footer-status">
+      <b>Статус</b>
+      <span class="status-line"><i></i><span id="footerStatus">сервер работает</span></span>
+      <span class="footer-muted" id="footerVersion">версия 1.0.0</span>
+      <span class="footer-muted">сделано с ❄ и кофе</span>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> SnoozyVisuals. Не связан с Mojang или Microsoft.</span>
+    <span class="footer-bottom-links"><a href="/docs" data-link>Правила</a><a href="/docs#faq" data-link>Помощь</a></span>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div id="modalRoot"></div>
+
+<div class="quick-dock" id="quickDock" aria-label="Быстрые действия">
+  <button class="dock-btn" id="cmdOpen" type="button" aria-label="Открыть поиск и команды" title="Поиск и команды · Ctrl+K">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <span>Поиск</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="dock-btn" id="settingsOpen" type="button" aria-label="Открыть быстрые настройки" title="Настроить зиму">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+    <span>Настройки</span>
+  </button>
+  <button class="dock-btn dock-icon" id="toTop" type="button" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+  </button>
+</div>
+
+<div class="settings-scrim" id="settingsScrim" hidden></div>
+<aside class="settings-panel" id="settingsPanel" aria-label="Быстрые настройки" aria-hidden="true">
+  <div class="settings-head">
+    <div><span class="eyebrow">live settings</span><b>Настрой свою зиму</b></div>
+    <button class="icon-btn" id="settingsClose" type="button" aria-label="Закрыть настройки">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="settings-body">
+    <div class="settings-section">
+      <div class="settings-label"><span>Тема</span><small>акцент сайта</small></div>
+      <div class="quick-themes" id="quickThemes"></div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-label"><span>Снегопад</span><output id="quickSnowValue">65%</output></div>
+      <input class="range" id="quickSnow" type="range" min="0" max="100" value="65" data-snow-range aria-label="Плотность снегопада">
+    </div>
+    <div class="settings-section">
+      <div class="settings-label"><span>Сияние</span><output id="quickGlowValue">100%</output></div>
+      <input class="range" id="quickGlow" type="range" min="0" max="100" value="100" data-glow-range aria-label="Яркость свечения">
+    </div>
+    <div class="settings-section settings-toggles">
+      <label class="setting-toggle" for="prefMotion">
+        <span><b>Анимации</b><small>плавные переходы и параллакс</small></span>
+        <input id="prefMotion" type="checkbox" data-motion-toggle checked><i></i>
+      </label>
+      <label class="setting-toggle" for="prefCursor">
+        <span><b>Свет за курсором</b><small>мягкое зимнее сияние</small></span>
+        <input id="prefCursor" type="checkbox" data-cursor-toggle checked><i></i>
+      </label>
+    </div>
+    <button class="btn btn-soft btn-block" id="snowBurstBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11M8 4l4 3 4-3M8 20l4-3 4 3"/></svg>
+      Устроить снегопад
+    </button>
+    <button class="btn btn-ghost btn-block" id="settingsReset" type="button">Сбросить настройки</button>
+  </div>
+  <div class="settings-foot"><span><i></i> применяется сразу</span><span>сохраняется в браузере</span></div>
+</aside>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" data-cmd-close></div>
+  <div class="cmdk-card" role="dialog" aria-modal="true" aria-label="Поиск и команды">
+    <div class="cmdk-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="cmdkInput" type="text" placeholder="Найти страницу, модуль или команду…" autocomplete="off" spellcheck="false" aria-controls="cmdkList">
+      <kbd>esc</kbd>
+    </div>
+    <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> выбрать</span><span><kbd>↵</kbd> открыть</span><span><kbd>Ctrl K</kbd> закрыть</span></div>
+  </div>
+</div>
+
+<div class="snow-burst" id="snowBurst" aria-hidden="true"></div>
+
+<noscript>
+  <div class="noscript">Для работы сайта нужен JavaScript. Включи его в браузере.</div>
+</noscript>
+
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

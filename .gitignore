@@ -1,0 +1,12 @@
+# local data and machine-specific files
+data/
+data/db.json
+data/db.json.tmp
+*.log
+cloudflared.exe
+.DS_Store
+Thumbs.db
+node_modules/
+
+# generated deploy/test files
+public/_test-config.json
