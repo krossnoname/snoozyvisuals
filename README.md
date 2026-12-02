@@ -87,8 +87,8 @@ SnoozyVisuals/
 
 ### Render (бесплатно)
 
-1. Залей папку в GitHub-репозиторий (можно приватный). В репозиторий не должен попадать `data/db.json` — он в `.gitignore`.
-2. В Render: **New → Blueprint**, выбери репозиторий. Render прочитает `render.yaml`.
+1. Репозиторий уже создан: <https://github.com/krossnoname/snoozyvisuals> (приватный). В него не попадает `data/db.json` — он в `.gitignore`.
+2. В Render: **New → Blueprint**, подключи GitHub и выбери `krossnoname/snoozyvisuals`. Render прочитает `render.yaml`.
 3. Задай `SV_ADMIN_PASSWORD` — **свой сильный пароль**, не `snoozy2026`. Он нужен только при первом создании базы.
 4. После деплоя проверь `https://<service>.onrender.com` и `/api/health`.
 
@@ -104,7 +104,15 @@ SnoozyVisuals/
 4. После merge добавь `snoozyvisuals.is-a.dev` в Render → Settings → Custom Domains.
 5. DNS может обновиться от нескольких минут до пары часов.
 
-### Serveo (быстрый временный туннель)
+### Cloudflare Quick Tunnel (временная ссылка без предупреждения)
+
+```powershell
+cloudflared tunnel --url http://localhost:3000 --no-autoupdate
+```
+
+cloudflared выдаст ссылку `https://*.trycloudflare.com`. Она живёт, пока запущены сервер, туннель и компьютер. Это лучший вариант, если нужен аккуратный временный адрес без interstitial-предупреждения.
+
+### Serveo (резервный временный туннель)
 
 Пока нет хостинга, можно поднять туннель с компьютера:
 
