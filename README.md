@@ -88,7 +88,7 @@ SnoozyVisuals/
 ### Render (бесплатно)
 
 1. Репозиторий уже создан: <https://github.com/krossnoname/snoozyvisuals> (приватный). В него не попадает `data/db.json` — он в `.gitignore`.
-2. В Render: **New → Blueprint**, подключи GitHub и выбери `krossnoname/snoozyvisuals`. Render прочитает `render.yaml`.
+2. В Render: **New → Blueprint**, подключи GitHub и выбери `krossnoname/snoozyvisuals`. Render прочитает `render.yaml`. Либо открой готовую ссылку: <https://render.com/deploy?repo=https://github.com/krossnoname/snoozyvisuals>.
 3. Задай `SV_ADMIN_PASSWORD` — **свой сильный пароль**, не `snoozy2026`. Он нужен только при первом создании базы.
 4. После деплоя проверь `https://<service>.onrender.com` и `/api/health`.
 
