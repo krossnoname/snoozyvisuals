@@ -91,24 +91,23 @@ SnoozyVisuals/
 
 ## Публикация
 
-### Render (бесплатно)
+### Render
 
-1. Репозиторий уже создан: <https://github.com/krossnoname/snoozyvisuals> (приватный). В него не попадает `data/db.json` — он в `.gitignore`.
-2. В Render: **New → Blueprint**, подключи GitHub и выбери `krossnoname/snoozyvisuals`. Render прочитает `render.yaml`. Либо открой готовую ссылку: <https://render.com/deploy?repo=https://github.com/krossnoname/snoozyvisuals>.
-3. Задай `SV_ADMIN_PASSWORD` — **свой сильный пароль**, не `snoozy2026`. Он нужен только при первом создании базы.
-4. После деплоя проверь `https://<service>.onrender.com` и `/api/health`.
+1. Репозиторий: <https://github.com/krossnoname/snoozyvisuals> (публичный). `data/db.json` в него не попадает — он в `.gitignore`.
+2. Сервис уже создан и задеплоен: <https://snoozyvisuals.onrender.com>. Render читает `render.yaml`, автодеплой идёт из ветки `main`.
+3. Пароль администратора задаётся переменной `SV_ADMIN_PASSWORD` в Render → Environment. Он не хранится в репозитории.
+4. Ручной редеплой: GitHub Actions → **Deploy to Render** или обычный push в `main`.
 
-На free-плане Render диск эфемерный: после рестарта/деплоя `db.json` может обнулиться. Для постоянных аккаунтов и отзывов подключи платный persistent disk в Render, смонтируй его, например, в `/var/data` и добавь переменную `DATA_DIR=/var/data`. Либо используй VPS/хостинг с постоянным диском.
+На free-плане Render диск эфемерный: после рестарта, деплоя и **spin-down** (простой ~15 минут) `db.json` обнуляется. Для постоянных аккаунтов и отзывов нужен платный persistent disk в Render (переменная `DATA_DIR=/var/data`) или VPS с постоянным диском.
 
 ### Домен is-a.dev
 
-Готовый файл: `deploy/is-a.dev/snoozyvisuals.json` (A-запись на Render `216.24.57.1`).
+Домен уже добавлен в Render как custom domain и ждёт DNS. Готовый файл: `deploy/is-a.dev/snoozyvisuals.json` (A-запись на Render `216.24.57.1`).
 
-1. Сделай форк `is-a-dev/register`.
-2. Скопируй файл в `domains/snoozyvisuals.json`.
-3. Открой PR **от своего аккаунта**. В is-a.dev просят не отправлять сгенерированные ИИ запросы без проверки — перепроверь JSON, добавь превью сайта и отправь сам.
-4. После merge добавь `snoozyvisuals.is-a.dev` в Render → Settings → Custom Domains.
-5. DNS может обновиться от нескольких минут до пары часов.
+1. Форкни `is-a-dev/register`: <https://github.com/is-a-dev/register/fork>.
+2. В своём форке создай `domains/snoozyvisuals.json` с содержимым из `deploy/is-a.dev/snoozyvisuals.json`.
+3. Открой PR **от своего аккаунта**. В is-a.dev просят не отправлять сгенерированные ИИ запросы — напиши описание своими словами и добавь превью `https://snoozyvisuals.onrender.com`.
+4. После merge Render автоматически проверит домен и выпустит HTTPS-сертификат.
 
 ### Cloudflare Quick Tunnel (временная ссылка без предупреждения)
 
