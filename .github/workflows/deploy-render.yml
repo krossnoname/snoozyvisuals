@@ -63,3 +63,8 @@ jobs:
 
           response=$(curl -sS -X POST -H "$auth" -H "Accept: application/json" -H "Content-Type: application/json" -d "$payload" "$api/services")
           echo "$response" | jq -r '(.service // .) | "id=\(.id)\nname=\(.name)\nurl=\(.serviceDetails.url // "")\ndashboard=\(.dashboardUrl // "")"'
+          if ! echo "$response" | jq -e '(.service // .).id' > /dev/null 2>&1; then
+            echo "--- Render API error ---"
+            echo "$response" | jq .
+            exit 1
+          fi
