@@ -1,0 +1,65 @@
+name: Deploy to Render
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Render web service
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          SV_ADMIN_PASSWORD: ${{ secrets.SV_ADMIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          api="https://api.render.com/v1"
+          auth="Authorization: Bearer $RENDER_API_KEY"
+
+          owners=$(curl -fsS -H "$auth" -H "Accept: application/json" "$api/owners?limit=20")
+          owner_id=$(echo "$owners" | jq -r '(.[0].owner // .[0]).id')
+          if [ -z "$owner_id" ] || [ "$owner_id" = "null" ]; then
+            echo "No Render owner found for this API key"
+            echo "$owners" | jq .
+            exit 1
+          fi
+          echo "Render owner: $owner_id"
+
+          services=$(curl -fsS -H "$auth" -H "Accept: application/json" "$api/services?limit=100")
+          existing=$(echo "$services" | jq -r '.[] | (.service // .) | select(.name == "snoozyvisuals") | .id' | head -n 1)
+          if [ -n "$existing" ]; then
+            echo "Service already exists: $existing"
+            echo "$services" | jq -r '.[] | (.service // .) | select(.name == "snoozyvisuals") | "id=\(.id) url=\(.serviceDetails.url // .dashboardUrl // "")"'
+            exit 0
+          fi
+
+          payload=$(jq -n \
+            --arg owner "$owner_id" \
+            --arg pass "$SV_ADMIN_PASSWORD" \
+            '{
+              type: "web_service",
+              name: "snoozyvisuals",
+              ownerId: $owner,
+              repo: "https://github.com/krossnoname/snoozyvisuals",
+              branch: "main",
+              autoDeploy: "yes",
+              envVars: [
+                {key: "NODE_ENV", value: "production"},
+                {key: "HOST", value: "0.0.0.0"},
+                {key: "SV_SECURE_COOKIE", value: "1"},
+                {key: "SV_ADMIN_PASSWORD", value: $pass}
+              ],
+              serviceDetails: {
+                env: "node",
+                plan: "free",
+                region: "frankfurt",
+                healthCheckPath: "/api/health",
+                envSpecificDetails: {
+                  buildCommand: "npm install --omit=dev",
+                  startCommand: "node server.js"
+                }
+              }
+            }')
+
+          response=$(curl -sS -X POST -H "$auth" -H "Accept: application/json" -H "Content-Type: application/json" -d "$payload" "$api/services")
+          echo "$response" | jq -r '(.service // .) | "id=\(.id)\nname=\(.name)\nurl=\(.serviceDetails.url // "")\ndashboard=\(.dashboardUrl // "")"'
