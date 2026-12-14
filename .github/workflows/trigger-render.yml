@@ -1,0 +1,25 @@
+name: Trigger Render Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deploy of snoozyvisuals
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          set -euo pipefail
+          service="srv-dc8cb8mc6qcc739j0nag"
+          response=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $RENDER_API_KEY" \
+            -H "Accept: application/json" \
+            -H "Content-Type: application/json" \
+            -d '{"clearCache":"do_not_clear"}' \
+            "https://api.render.com/v1/services/$service/deploys")
+          echo "$response" | jq -r '(.deploy // .) | "deploy id=\(.id) status=\(.status)"'
