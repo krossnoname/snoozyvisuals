@@ -73,8 +73,8 @@ function icon(name, cls = "") {
 const state = {
   user: null,
   site: {
-    version: "1.0.0", downloads: 0, users: 0, comments: 0, visits: 0,
-    visitsToday: 0, downloadsToday: 0, avgRating: 0, size: 166295,
+    version: "2.0.0", downloads: 0, users: 0, comments: 0, visits: 0,
+    visitsToday: 0, downloadsToday: 0, avgRating: 0, size: 33069336,
     sha256: "", online: 0
   },
   online: true,
@@ -187,64 +187,96 @@ async function copyText(text) {
 
 /* ---------- data ---------- */
 const THEMES = [
-  { id: "midnight", name: "Полночь", sub: "midnight", c1: "#8b7cf6", c2: "#ffd27a", accent: "#9ad7ff", accent2: "#4da9ff", rgb: "77,169,255" },
-  { id: "candy", name: "Карамельная", sub: "candy cane", c1: "#e8505b", c2: "#5be3b3", accent: "#ffb3ba", accent2: "#e8505b", rgb: "232,80,91" },
-  { id: "aurora", name: "Сияние", sub: "aurora", c1: "#5be3b3", c2: "#8b7cf6", accent: "#9fffe0", accent2: "#5be3b3", rgb: "91,227,179" },
-  { id: "cozy", name: "Камин", sub: "cozy fireplace", c1: "#ffb066", c2: "#ffd27a", accent: "#ffd2a1", accent2: "#ffb066", rgb: "255,176,102" }
+  { id: "midnight", name: "Frost", sub: "акцент сайта", c1: "#8b7cf6", c2: "#ffd27a", accent: "#9ad7ff", accent2: "#4da9ff", rgb: "77,169,255" },
+  { id: "candy", name: "Rose", sub: "акцент сайта", c1: "#e8505b", c2: "#5be3b3", accent: "#ffb3ba", accent2: "#e8505b", rgb: "232,80,91" },
+  { id: "aurora", name: "Ocean", sub: "акцент сайта", c1: "#5be3b3", c2: "#8b7cf6", accent: "#9fffe0", accent2: "#5be3b3", rgb: "91,227,179" },
+  { id: "cozy", name: "Sunset", sub: "акцент сайта", c1: "#ffb066", c2: "#ffd27a", accent: "#ffd2a1", accent2: "#ffb066", rgb: "255,176,102" }
 ];
 
 const MODULES = [
-  { id: "watermark", name: "Watermark", cat: "HUD", icon: "spark", on: true, desc: "Аккуратный ник и логотип в углу экрана." },
-  { id: "arraylist", name: "ArrayList", cat: "HUD", icon: "layers", on: true, desc: "Список активных модулей с плавной анимацией." },
-  { id: "keystrokes", name: "Keystrokes", cat: "HUD", icon: "keyboard", on: true, desc: "WASD и пробел — красиво и без лагов." },
-  { id: "fps", name: "FPS Boost", cat: "HUD", icon: "gauge", on: true, desc: "Мягкая оптимизация рендера HUD и снега." },
-  { id: "snowfall", name: "Snowfall", cat: "Visual", icon: "snow", on: true, desc: "Мягкий снегопад поверх мира. Настраивается." },
-  { id: "clickgui", name: "ClickGUI", cat: "Visual", icon: "layout", on: true, desc: "Правая Shift — и весь визуал перед тобой." },
-  { id: "themes", name: "4 темы", cat: "Visual", icon: "palette", on: true, desc: "Полночь, карамель, сияние и камин." },
-  { id: "animations", name: "Animations", cat: "Visual", icon: "play", on: true, desc: "Плавные появления, слайды и мягкие переходы." },
-  { id: "hudeditor", name: "HUD Editor", cat: "HUD", icon: "sliders", on: true, desc: "Перетаскивай элементы HUD прямо в игре." },
-  { id: "profiles", name: "Profiles", cat: "Misc", icon: "package", on: true, desc: "Сохраняй наборы настроек под разные случаи." },
-  { id: "configs", name: "Configs", cat: "Misc", icon: "settings", on: true, desc: "Экспорт и импорт конфигов в один клик." },
-  { id: "watermark2", name: "Smooth HUD", cat: "HUD", icon: "monitor", on: true, desc: "Единый стиль для всех элементов интерфейса." }
+  { id: "watermark", name: "Watermark", cat: "HUD", icon: "spark", on: true, desc: "Ник, FPS, пинг и логотип в углу экрана." },
+  { id: "targethud", name: "TargetHUD", cat: "HUD", icon: "layers", on: true, desc: "Карточка цели: здоровье, броня и дистанция." },
+  { id: "potionhud", name: "PotionHUD", cat: "HUD", icon: "layers", on: true, desc: "Активные зелья и эффекты с таймерами." },
+  { id: "coordinateshud", name: "Coordinates", cat: "HUD", icon: "layers", on: false, desc: "Координаты и направление взгляда." },
+  { id: "cooldownshud", name: "Cooldowns", cat: "HUD", icon: "layers", on: true, desc: "Кулдауны предметов и способностей." },
+  { id: "keybindshud", name: "KeyBinds", cat: "HUD", icon: "keyboard", on: true, desc: "WASD, пробел и другие клавиши." },
+  { id: "helperitemshud", name: "Helper Items", cat: "HUD", icon: "layers", on: false, desc: "Полезные предметы и их количество." },
+  { id: "armorhud", name: "ArmorHUD", cat: "HUD", icon: "layers", on: false, desc: "Прочность брони и экипировки." },
+  { id: "inventoryhud", name: "Inventory", cat: "HUD", icon: "layers", on: false, desc: "Содержимое инвентаря на экране." },
+  { id: "scoreboardhud", name: "Scoreboard", cat: "HUD", icon: "layers", on: false, desc: "Кастомный скорборд сервера." },
+  { id: "lowarmornotificationshud", name: "LowArmor", cat: "HUD", icon: "layers", on: false, desc: "Предупреждение о низкой прочности брони." },
+  { id: "dynamicisland", name: "Dynamic Island", cat: "HUD", icon: "layers", on: false, desc: "Компактная строка состояния." },
+  { id: "livegui", name: "LiveGUI", cat: "HUD", icon: "layers", on: false, desc: "Мини-превью ClickGUI поверх игры." },
+  { id: "autoswap", name: "AutoSwap", cat: "Бой", icon: "spark", on: false, desc: "Автоматически меняет талисман в руке при угрозе." },
+  { id: "shifttap", name: "ShiftTap", cat: "Бой", icon: "spark", on: false, desc: "Короткий шифт-тап для сброса спринта в бою." },
+  { id: "friendhelper", name: "FriendHelper", cat: "Бой", icon: "spark", on: false, desc: "Помощник по друзьям: выделение и защита." },
+  { id: "hitrange", name: "HitRange", cat: "Отрисовка", icon: "palette", on: false, desc: "Показывает дистанцию удара и хитбокс." },
+  { id: "targetesp", name: "TargetESP", cat: "Отрисовка", icon: "palette", on: false, desc: "Подсветка цели сквозь стены." },
+  { id: "sprint", name: "Sprint", cat: "Движение", icon: "play", on: true, desc: "Автоматический спринт без зажатия клавиши." },
+  { id: "clickguiwalk", name: "ClickGUI Walk", cat: "Движение", icon: "play", on: false, desc: "Движение с открытым ClickGUI." },
+  { id: "movementhelper", name: "MovementHelper", cat: "Движение", icon: "play", on: false, desc: "Настройки передвижения и прыжков." },
+  { id: "elytraswap", name: "ElytraSwap", cat: "Игрок", icon: "settings", on: false, desc: "Быстрое переключение элитр и нагрудника." },
+  { id: "norender", name: "NoRender", cat: "Отрисовка", icon: "palette", on: false, desc: "Отключает лишние эффекты и частицы." },
+  { id: "chinahat", name: "ChinaHat", cat: "Отрисовка", icon: "palette", on: false, desc: "Шляпа над головой персонажа." },
+  { id: "fullbright", name: "Fullbright", cat: "Отрисовка", icon: "palette", on: true, desc: "Полная яркость без факелов." },
+  { id: "zoom", name: "Zoom", cat: "Отрисовка", icon: "palette", on: false, desc: "Плавный зум по клавише." },
+  { id: "viewmodel", name: "ViewModel", cat: "Отрисовка", icon: "palette", on: false, desc: "Настройка положения рук и предметов." },
+  { id: "motionblur", name: "Motion Blur", cat: "Отрисовка", icon: "palette", on: false, desc: "Мягкое размытие движения." },
+  { id: "skychanger", name: "SkyChanger", cat: "Отрисовка", icon: "palette", on: false, desc: "Кастомное небо и туман." },
+  { id: "superresolution", name: "Super Resolution", cat: "Отрисовка", icon: "palette", on: false, desc: "FSR/DLSS-подобное масштабирование для FPS." },
+  { id: "autoaccept", name: "AutoAccept", cat: "Игрок", icon: "settings", on: false, desc: "Автопринятие запросов." },
+  { id: "chathelper", name: "ChatHelper", cat: "Игрок", icon: "settings", on: false, desc: "Удобные команды и подсказки в чате." },
+  { id: "deathcoords", name: "DeathCoords", cat: "Игрок", icon: "settings", on: false, desc: "Координаты смерти в чат." },
+  { id: "itemhelper", name: "ItemHelper", cat: "Игрок", icon: "settings", on: false, desc: "Подсказки по предметам и аукциону." },
+  { id: "potiontracker", name: "PotionTracker", cat: "Игрок", icon: "settings", on: false, desc: "Таймеры зелий и эффектов." },
+  { id: "totemcounter", name: "TotemCounter", cat: "Игрок", icon: "settings", on: false, desc: "Счётчик талисманов." },
+  { id: "waypoints", name: "Waypoints", cat: "Игрок", icon: "settings", on: false, desc: "Точки на карте и маршруты." },
+  { id: "fastexp", name: "FastExp", cat: "Игрок", icon: "settings", on: false, desc: "Быстрый обмен опыта." },
+  { id: "ui", name: "UI", cat: "Другое", icon: "package", on: false, desc: "Настройки ClickGUI, темы и HUD." },
+  { id: "elements", name: "Elements", cat: "Другое", icon: "package", on: false, desc: "Включение и настройка 13 HUD-элементов." },
+  { id: "allskins", name: "AllSkins", cat: "Другое", icon: "package", on: false, desc: "Показ скинов всех игроков." },
+  { id: "auctionhelper", name: "AuctionHelper", cat: "Другое", icon: "package", on: false, desc: "Помощник на аукционе." },
+  { id: "discordrpc", name: "DiscordRPC", cat: "Другое", icon: "package", on: false, desc: "Статус клиента в Discord." }
 ];
 
-const CATS = ["HUD", "Visual", "Misc"];
+const CATS = ["Бой", "Движение", "Отрисовка", "Игрок", "Другое", "HUD"];
 
 const FEATURES = [
-  { icon: "layout", title: "ClickGUI", text: "Одна клавиша — и перед тобой весь визуал. Категории, поиск, тумблеры и живые настройки.", tag: "right shift" },
-  { icon: "sliders", title: "HUD Editor", text: "Перетаскивай watermark, ArrayList, keystrokes и FPS прямо по экрану. Позиции сохраняются.", tag: "drag & drop" },
-  { icon: "palette", title: "4 темы", text: "Полночь, карамельная трость, сияние и уютный камин. Переключаются в ClickGUI.", tag: "themes" },
-  { icon: "snow", title: "Snowfall", text: "Мягкий снегопад, который не мешает играть. Плотность и скорость настраиваются.", tag: "cozy winter" },
-  { icon: "zap", title: "FPS Boost", text: "Лёгкая оптимизация HUD и частиц. Больше кадров — меньше шума.", tag: "performance" },
-  { icon: "package", title: "Profiles", text: "Сохраняй конфиги под PvP, строительство или уютную прогулку. Всё под рукой.", tag: "configs" }
+  { icon: "layout", title: "Frost ClickGUI", text: "Ледяная панель с поиском, категориями и тумблерами. Матовый фон и морозные акценты вместо тяжёлого blur.", tag: "right shift" },
+  { icon: "layers", title: "83 модуля", text: "Бой, движение, отрисовка, игрок и другое. В демо на сайте — 30 популярных модулей и все 13 HUD-элементов.", tag: "5 категорий" },
+  { icon: "monitor", title: "13 HUD-элементов", text: "Watermark, TargetHUD, PotionHUD, KeyBinds, Cooldowns, Scoreboard, LiveGUI и другие. Позиции сохраняются.", tag: "elements" },
+  { icon: "zap", title: "Слабые ПК", text: "HUD-кэши, статичный фон и Windows-only сборка на 31,5 МБ. Без лишних шейдеров и анимаций.", tag: "optimization" },
+  { icon: "settings", title: "Конфиги .crystall", text: "Настройки и профили лежат в .minecraft/crystallvisual/configs. Формат и внутренний id не менялись.", tag: "configs" },
+  { icon: "spark", title: "Атмосфера", text: "Музыка в главном меню, кастомный скорборд и зимние акценты. Based on Crystall Visual by method.", tag: "cozy" }
 ];
 
 const CHANGELOG = [
   {
+    version: "2.0.0", date: "7 декабря 2026", tag: "release",
+    items: [
+      "<b>Frost-редизайн.</b> Новый ClickGUI, зимние акценты и кастомный скорборд.",
+      "Восстановлены все <b>13 HUD-элементов</b>: TargetHUD, PotionHUD, Coordinates, Cooldowns, KeyBinds, Helper Items, ArmorHUD, Inventory, Scoreboard, LowArmor, Watermark, Dynamic Island и LiveGUI.",
+      "В клиенте <b>83 модуля</b> в пяти категориях: бой, движение, отрисовка, игрок и другое.",
+      "Исправлена синхронизация Elements: Scoreboard и LiveGUI теперь включаются из списка, Watermark получил русское название.",
+      "Убраны blur, liquid glass и тяжёлые анимации; добавлены HUD-кэши. Сборка только под Windows — <b>31,5 МБ</b> вместо 48,9 МБ.",
+      "Конфиги остались в формате <b>.crystall</b>, внутренний id — <b>crystallvisual-fabric</b>.",
+      "Музыка в главном меню и атмосферные детали на месте. Based on Crystall Visual by method."
+    ]
+  },
+  {
+    version: "1.1.0", date: "5 декабря 2026", tag: "release",
+    items: [
+      "Предыдущая публичная сборка на Fabric 1.21.4.",
+      "HUD-элементы, ClickGUI и конфиги .crystall.",
+      "Подготовка к frost-редизайну интерфейса."
+    ]
+  },
+  {
     version: "1.0.0", date: "2 декабря 2026", tag: "release",
     items: [
-      "<b>Первый публичный релиз.</b> ClickGUI, HUD Editor, Watermark, ArrayList, Keystrokes.",
-      "Четыре темы: Полночь, Карамельная трость, Сияние, Уютный камин.",
-      "Снегопад с настройкой плотности и скорости.",
-      "Профили и конфиги: сохранение, импорт и экспорт.",
-      "Fabric 1.21.4, Java 21, без читов и влияния на геймплей."
-    ]
-  },
-  {
-    version: "0.9.0", date: "20 ноября 2026", tag: "beta",
-    items: [
-      "Закрытая бета для тестирования HUD Editor.",
-      "Добавлены анимации появления элементов.",
-      "Исправлены позиции watermark на нестандартных разрешениях.",
-      "Снегопад стал мягче и перестал нагружать слабые ПК."
-    ]
-  },
-  {
-    version: "0.8.0", date: "5 ноября 2026", tag: "beta",
-    items: [
-      "Первая версия ClickGUI и тем.",
-      "Базовый watermark и ArrayList.",
-      "Сборка на Fabric 1.21.4."
+      "<b>Первый публичный релиз.</b> ClickGUI, HUD и базовые настройки.",
+      "Fabric 1.21.4, Java 21.",
+      "Клиентская сборка на базе Crystall Visual."
     ]
   }
 ];
@@ -331,7 +363,7 @@ function updateHeader() {
     if (line) line.querySelector("i").style.background = state.online ? "var(--good)" : "var(--warn)";
   }
   const fv = $("#footerVersion");
-  if (fv) fv.textContent = `версия ${state.site.version || "1.0.0"}`;
+  if (fv) fv.textContent = `версия ${state.site.version || "2.0.0"}`;
 }
 
 function animateNumber(el, to) {
@@ -354,7 +386,11 @@ function renderStats() {
   $$("[data-stat]").forEach((el) => {
     const key = el.dataset.stat;
     let value = state.site[key];
-    if (key === "size") { el.textContent = `${(Number(value || 0) / 1024).toFixed(0)} KB`; return; }
+    if (key === "size") {
+      const bytes = Number(value || 0);
+      el.textContent = bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+      return;
+    }
     if (key === "avgRating") { el.textContent = `${Number(value || 0).toFixed(1)} / 5`; return; }
     animateNumber(el, value || 0);
   });
@@ -456,9 +492,9 @@ pages.home = () => ({
     <section class="hero wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="pill hero-badge"><i></i> Fabric · Minecraft 1.21.4 · бесплатно</span>
-          <h1>Зимняя ночь.<br><span class="grad">Твой визуал.</span></h1>
-          <p class="lead">SnoozyVisuals — уютный клиентский мод: HUD, ClickGUI, четыре темы и мягкий снегопад. Только визуал — без читов и влияния на геймплей.</p>
+          <span class="pill hero-badge"><i></i> Fabric · Minecraft 1.21.4 · Windows · бесплатно</span>
+          <h1>Ледяной интерфейс.<br><span class="grad">Твой Minecraft.</span></h1>
+          <p class="lead">SnoozyVisuals 2.0 — frost-клиент на базе Crystall Visual: 83 модуля, 13 HUD-элементов и лёгкий ClickGUI. Без тяжёлых шейдеров — для слабых ПК.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="/api/download" data-download>${icon("download")} Скачать бесплатно</a>
             <a class="btn btn-ghost btn-lg" href="/features" data-link>Посмотреть мод ${icon("arrow")}</a>
@@ -466,8 +502,8 @@ pages.home = () => ({
           <div class="hero-meta">
             <span>${icon("check")} Java 21</span>
             <span>${icon("check")} Fabric API</span>
-            <span>${icon("check")} ~${Math.round(Number(state.site.size || 166295) / 1024)} KB</span>
-            <span>${icon("check")} Без подписок</span>
+            <span>${icon("check")} ~${(Number(state.site.size || 33069336) / 1048576).toFixed(1)} MB</span>
+            <span>${icon("check")} Windows 10/11</span>
           </div>
           <div class="countdown">
             <span class="countdown-label"><i></i> До Нового года</span>
@@ -480,17 +516,17 @@ pages.home = () => ({
           <div class="stage">
             <div class="stage-bar">
               <span class="traffic"><i></i><i></i><i></i></span>
-              <span class="stage-title"><b>SnoozyVisuals</b> · real in-game</span>
+              <span class="stage-title"><b>SnoozyVisuals</b> · 2.0 preview</span>
               <span class="stage-key">R-SHIFT</span>
             </div>
             <div class="stage-shot-wrap">
-              <img class="stage-shot" src="/assets/shot.jpg" alt="Настоящий скриншот ClickGUI SnoozyVisuals в Minecraft">
+              <img class="stage-shot" src="/assets/shot.jpg" alt="Скриншот SnoozyVisuals 2.0 в Minecraft: HUD, TargetHUD и кастомный скорборд">
               <div class="stage-shade"></div>
-              <span class="stage-live"><i></i> real in-game</span>
+              <span class="stage-live"><i></i> live preview</span>
               <span class="stage-res">1280 × 596</span>
               <div class="stage-keys"><span><b>W</b></span><span><b>A</b><b>S</b><b>D</b></span></div>
               <div class="stage-fps"><b>247</b> FPS</div>
-              <div class="stage-bottom"><span>ClickGUI · HUD · Configs</span><span>RIGHT SHIFT</span></div>
+              <div class="stage-bottom"><span>ClickGUI · 13 HUD · Elements</span><span>RIGHT SHIFT</span></div>
             </div>
           </div>
         </div>
@@ -505,7 +541,7 @@ pages.home = () => ({
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        ${[1,2].map(() => `<span><b>❄</b> cozy winter <b>✦</b> fabric 1.21.4 <b>✦</b> clickgui <b>✦</b> 4 themes <b>✦</b> hud editor <b>✦</b> fps boost <b>✦</b> snowfall <b>✦</b> бесплатно <b>✦</b> без читов</span>`).join("")}
+        ${[1,2].map(() => `<span><b>❄</b> 83 модуля <b>✦</b> 13 hud <b>✦</b> frost clickgui <b>✦</b> fabric 1.21.4 <b>✦</b> windows <b>✦</b> .crystall <b>✦</b> based on crystall visual <b>✦</b> бесплатно</span>`).join("")}
       </div>
     </div>
 
@@ -513,7 +549,7 @@ pages.home = () => ({
       <div class="section-head">
         <span class="eyebrow">Возможности</span>
         <h2 class="h2">Всё, чтобы вечер стал уютнее</h2>
-        <p class="lead">Не очередной «чит-клиент». SnoozyVisuals меняет только то, как игра выглядит: интерфейс, снег, темы и анимации.</p>
+        <p class="lead">SnoozyVisuals 2.0 — визуальный клиент с модулями. Он меняет интерфейс и помогает в игре; используй его там, где это разрешено правилами сервера.</p>
       </div>
       <div class="feature-grid stagger">
         ${FEATURES.map((f) => `
@@ -539,10 +575,10 @@ pages.home = () => ({
         </div>
         <div class="editor-canvas" id="hudCanvas">
           <div class="hud-chip wm" data-chip="wm" style="left:4%;top:6%"><i></i> SnoozyVisuals</div>
-          <div class="hud-chip al" data-chip="al" style="left:78%;top:6%"><span>Watermark</span><span>ArrayList</span><span>Keystrokes</span><span>FPS Boost</span></div>
+          <div class="hud-chip al" data-chip="al" style="left:78%;top:6%"><span>TargetHUD</span><span>PotionHUD</span><span>Cooldowns</span><span>Scoreboard</span></div>
           <div class="hud-chip keys" data-chip="keys" style="left:4%;top:64%"><span><b>W</b></span><span><b>A</b><b>S</b><b>D</b></span></div>
           <div class="hud-chip fps" data-chip="fps" style="left:80%;top:64%"><b>247</b> FPS</div>
-          <div class="hud-chip snow" data-chip="snow" style="left:42%;top:86%">❄ snowfall · 42%</div>
+          <div class="hud-chip snow" data-chip="snow" style="left:42%;top:86%">❄ LiveGUI · 2.0</div>
           <div class="editor-hint">Перетащи элементы · позиция сохранится</div>
         </div>
         <div class="editor-foot">
@@ -555,8 +591,8 @@ pages.home = () => ({
     <section class="section wrap">
       <div class="section-head">
         <span class="eyebrow">Темы</span>
-        <h2 class="h2">Четыре настроения</h2>
-        <p class="lead">Переключай акцент сайта и мода. Фон остаётся зимним и чёрно-белым.</p>
+        <h2 class="h2">Четыре акцента сайта</h2>
+        <p class="lead">Карточки меняют только оформление страницы. В клиенте — 12 тем ClickGUI: Frost, Graphite, Amethyst, Ocean, Rose, Emerald, Light, Purple, SnoozyVisuals, Neon, Dark Gray и Sunset.</p>
       </div>
       <div class="theme-grid reveal">
         ${THEMES.map((t) => `
@@ -574,10 +610,10 @@ pages.home = () => ({
           <h2 class="h2">Собери свою зиму</h2>
           <p class="lead">Живой конструктор настроения. Меняй тему, плотность снега и силу сияния — сайт и мини-превью реагируют мгновенно.</p>
           <div class="lab-presets" id="labPresets">
-            <button class="lab-preset" data-lab-preset="cozy" type="button" style="--pc1:#ffb066"><i></i>Уют</button>
-            <button class="lab-preset" data-lab-preset="midnight" type="button" style="--pc1:#9ad7ff"><i></i>Полночь</button>
-            <button class="lab-preset" data-lab-preset="aurora" type="button" style="--pc1:#5be3b3"><i></i>Сияние</button>
-            <button class="lab-preset" data-lab-preset="candy" type="button" style="--pc1:#e8505b"><i></i>Праздник</button>
+            <button class="lab-preset" data-lab-preset="cozy" type="button" style="--pc1:#ffb066"><i></i>Sunset</button>
+            <button class="lab-preset" data-lab-preset="midnight" type="button" style="--pc1:#9ad7ff"><i></i>Frost</button>
+            <button class="lab-preset" data-lab-preset="aurora" type="button" style="--pc1:#5be3b3"><i></i>Ocean</button>
+            <button class="lab-preset" data-lab-preset="candy" type="button" style="--pc1:#e8505b"><i></i>Rose</button>
           </div>
           <div class="lab-controls">
             <label class="lab-control"><span>Снег <b data-lab-snow>65%</b></span><input class="range" type="range" min="0" max="100" value="65" data-snow-range aria-label="Снег в Winter Lab"></label>
@@ -597,18 +633,18 @@ pages.home = () => ({
           <div class="lab-snow" id="labSnow"></div>
           <div class="lab-hud">
             <div class="lab-hud-wm">SnoozyVisuals</div>
-            <div class="lab-hud-al"><span>Watermark</span><span>ArrayList</span><span>HUD Editor</span></div>
+            <div class="lab-hud-al"><span>TargetHUD</span><span>PotionHUD</span><span>Scoreboard</span></div>
             <div class="lab-hud-keys"><span><b>W</b></span><span><b>A</b><b>S</b><b>D</b></span></div>
             <div class="lab-hud-fps"><b id="labFps">247</b> FPS</div>
           </div>
           <div class="lab-gui">
             <div class="lab-gui-head"><b>SnoozyVisuals</b><span>ClickGUI</span></div>
             <button class="lab-mod on" data-lab-mod="watermark" type="button"><i></i>Watermark<span>ON</span></button>
-            <button class="lab-mod on" data-lab-mod="arraylist" type="button"><i></i>ArrayList<span>ON</span></button>
-            <button class="lab-mod on" data-lab-mod="snowfall" type="button"><i></i>Snowfall<span>ON</span></button>
-            <button class="lab-mod" data-lab-mod="keystrokes" type="button"><i></i>Keystrokes<span>OFF</span></button>
+            <button class="lab-mod on" data-lab-mod="targethud" type="button"><i></i>TargetHUD<span>ON</span></button>
+            <button class="lab-mod on" data-lab-mod="potionhud" type="button"><i></i>PotionHUD<span>ON</span></button>
+            <button class="lab-mod" data-lab-mod="scoreboardhud" type="button"><i></i>Scoreboard<span>OFF</span></button>
           </div>
-          <div class="lab-stage-tag"><i></i><span>live</span><span id="labThemeName">Полночь</span><span id="labActive">3 active</span></div>
+          <div class="lab-stage-tag"><i></i><span>live</span><span id="labThemeName">Frost</span><span id="labActive">3 HUD</span></div>
         </div>
       </div>
     </section>
@@ -619,7 +655,7 @@ pages.home = () => ({
         <h2 class="h2">Три шага — и ты в снегу</h2>
       </div>
       <div class="steps reveal">
-        <div class="step"><span class="step-num">01</span><h3>Скачай два файла</h3><p><code>snoozyvisuals-1.0.0.jar</code> и <code>Fabric API</code> для 1.21.4.</p></div>
+        <div class="step"><span class="step-num">01</span><h3>Скачай jar и Fabric API</h3><p><code>SnoozyVisuals-2.0.jar</code> и <code>Fabric API</code> для 1.21.4. Нужен Windows 10/11.</p></div>
         <div class="step"><span class="step-num">02</span><h3>Положи в mods</h3><p>Оба файла — в <code>%appdata%\\.minecraft\\mods</code>. Папку можно создать вручную.</p></div>
         <div class="step"><span class="step-num">03</span><h3>Запусти Fabric</h3><p>Выбери профиль Fabric 1.21.4 в лаунчере. В игре нажми <code>Right Shift</code>.</p></div>
       </div>
@@ -631,10 +667,10 @@ pages.home = () => ({
         <h2 class="h2">Забери SnoozyVisuals себе</h2>
         <p class="lead">Бесплатно. Без регистрации. Просто скачай jar и положи в mods.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="/api/download" data-download>${icon("download")} Скачать 1.0.0</a>
+          <a class="btn btn-primary btn-lg" href="/api/download" data-download>${icon("download")} Скачать 2.0</a>
           <a class="btn btn-ghost btn-lg" href="/docs" data-link>${icon("book")} Инструкция</a>
         </div>
-        <div class="cta-note">Fabric 1.21.4 · Java 21 · MIT · ~${Math.round(Number(state.site.size || 166295) / 1024)} KB</div>
+        <div class="cta-note">Fabric 1.21.4 · Java 21 · Windows · ~${(Number(state.site.size || 33069336) / 1048576).toFixed(1)} MB</div>
       </div>
     </section>
   </div>`,
@@ -654,9 +690,9 @@ pages.features = () => ({
   html: () => `
   <div class="page-enter">
     <section class="page-head wrap">
-      <span class="pill"><i></i> everything visual</span>
+      <span class="pill"><i></i> 83 модуля · 13 hud</span>
       <h1>Возможности</h1>
-      <p class="lead">ClickGUI, HUD Editor, темы, снег и профили. Всё работает вживую — попробуй прямо здесь.</p>
+      <p class="lead">Frost ClickGUI, 13 HUD-элементов и 83 модуля. В демо ниже — 30 популярных модулей и все HUD; переключай их и смотри, как меняется превью.</p>
     </section>
 
     <section class="section-sm wrap">
@@ -674,60 +710,54 @@ pages.features = () => ({
               <div class="gui-modules" id="guiModules"></div>
             </div>
           </div>
-          <div class="gui-foot"><span><i></i> right shift · clickgui</span><span>v1.0.0</span></div>
+          <div class="gui-foot"><span><i></i> right shift · clickgui</span><span>v2.0.0 · 30 модулей · 13 HUD</span></div>
         </div>
         <div class="preview-panel">
           <div class="preview-bg"></div>
           <div class="preview-shade"></div>
-          <span class="preview-label">live preview · minecraft</span>
+          <span class="preview-label">live preview · 13 hud</span>
           <div class="preview-hud">
             <div class="preview-wm" id="pvWm">SnoozyVisuals</div>
             <div class="preview-al" id="pvAl"></div>
             <div class="preview-keys" id="pvKeys"><span><b>W</b></span><span><b>A</b><b>S</b><b>D</b></span></div>
-            <div class="preview-fps" id="pvFps"><b>247</b> FPS</div>
-            <div class="preview-snow" id="pvSnow">❄ snowfall</div>
+            <div class="preview-fps" id="pvFps"><b>0 64 0</b> XYZ</div>
+            <div class="preview-snow" id="pvSnow">❄ winter ui</div>
           </div>
-          <div class="preview-foot"><span>toggle modules on the left</span><span id="pvActive">6 active</span></div>
+          <div class="preview-foot"><span>toggle hud on the left</span><span id="pvActive">0 HUD</span></div>
         </div>
       </div>
     </section>
 
     <section class="section-sm wrap">
       <div class="section-head">
-        <span class="eyebrow">Конфиг</span>
-        <h2 class="h2">Собери свой config.json</h2>
-        <p class="lead">Отметь модули — сайт сгенерирует готовый конфиг. Скопируй или скачай файлом.</p>
+        <span class="eyebrow">Демо</span>
+        <h2 class="h2">Собери список модулей</h2>
+        <p class="lead">Отметь модули для быстрого старта. Это не файл конфига: клиент хранит настройки в <code>.crystall</code>.</p>
       </div>
       <div class="config-layout">
         <div class="card card-pad">
           <div class="config-toolbar" id="configPresets">
-            <button class="config-preset" data-config-preset="minimal" type="button">Minimal</button>
+            <button class="config-preset" data-config-preset="minimal" type="button">Минимум</button>
             <button class="config-preset" data-config-preset="pvp" type="button">PvP</button>
-            <button class="config-preset" data-config-preset="cozy" type="button">Cozy</button>
-            <button class="config-preset active" data-config-preset="full" type="button">Full</button>
+            <button class="config-preset" data-config-preset="visual" type="button">Визуал</button>
+            <button class="config-preset active" data-config-preset="full" type="button">Всё</button>
             <span class="grow"></span>
-            <label class="config-file">${icon("download")} Импорт JSON<input id="configImport" type="file" accept="application/json,.json"></label>
-          </div>
-          <div class="config-theme-row">
-            <label for="configTheme">Тема</label>
-            <select class="select" id="configTheme">
-              ${THEMES.map((t) => `<option value="${t.id}">${t.name}</option>`).join("")}
-            </select>
+            <label class="config-file">${icon("download")} Импорт списка<input id="configImport" type="file" accept="application/json,.json"></label>
           </div>
           <div class="check-list" id="configChecks">
-            ${MODULES.map((m) => `<label class="check-item"><input type="checkbox" value="${m.id}" checked> ${m.name}</label>`).join("")}
+            ${MODULES.map((m) => `<label class="check-item"><input type="checkbox" value="${m.id}" ${m.on ? "checked" : ""}> ${m.name}</label>`).join("")}
           </div>
           <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-            <button class="btn btn-primary btn-sm" id="genConfig" type="button">${icon("settings")} Сгенерировать</button>
+            <button class="btn btn-primary btn-sm" id="genConfig" type="button">${icon("settings")} Обновить список</button>
             <button class="btn btn-ghost btn-sm" id="downloadConfig" type="button">${icon("download")} Скачать .json</button>
           </div>
         </div>
         <div class="code-block">
           <button class="btn btn-ghost btn-sm copy-code" id="copyConfig" type="button">${icon("copy")} Копировать</button>
           <pre><code id="configCode">{
-  "theme": "midnight",
-  "snowfall": true,
-  "modules": {}
+  "client": "SnoozyVisuals",
+  "version": "2.0.0",
+  "modules": []
 }</code></pre>
         </div>
       </div>
@@ -775,9 +805,9 @@ pages.download = () => ({
   html: () => `
   <div class="page-enter">
     <section class="page-head wrap">
-      <span class="pill"><i></i> version 1.0.0 · fabric 1.21.4</span>
+      <span class="pill"><i></i> version 2.0.0 · Windows · fabric 1.21.4</span>
       <h1>Скачать</h1>
-      <p class="lead">Один jar, Fabric API и Java 21. Никаких лаунчеров, подписок и скрытых установщиков.</p>
+      <p class="lead">Один jar для Windows, Fabric API и Java 21. Никаких лаунчеров, подписок и скрытых установщиков.</p>
     </section>
 
     <section class="section-sm wrap">
@@ -785,28 +815,29 @@ pages.download = () => ({
         <div class="card card-pad">
           <div style="display:flex;align-items:center;gap:14px">
             <span class="brand-icon" style="width:54px;height:54px;border-radius:16px"><img src="/assets/icon.png" alt=""></span>
-            <div><h2 class="h3">SnoozyVisuals 1.0.0</h2><p class="muted" style="font-size:10px;margin-top:3px">Fabric · Minecraft 1.21.4 · Java 21</p></div>
+            <div><h2 class="h3">SnoozyVisuals 2.0.0</h2><p class="muted" style="font-size:10px;margin-top:3px">Windows 10/11 · Fabric · Minecraft 1.21.4 · Java 21</p></div>
           </div>
           <div class="stats-strip" style="grid-template-columns:1fr 1fr;margin-top:20px">
-            <div class="stat"><b data-stat="size">166 KB</b><span>размер</span></div>
+            <div class="stat"><b data-stat="size">31,5 MB</b><span>размер</span></div>
             <div class="stat"><b data-stat="downloads">0</b><span>скачиваний</span></div>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px">
             <a class="btn btn-primary btn-lg btn-block" href="/api/download" data-download>${icon("download")} Скачать .jar</a>
             <a class="btn btn-ghost btn-block" href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">${icon("external")} Скачать Fabric API</a>
           </div>
-          <p class="muted" style="font-size:9px;margin-top:12px;text-align:center">Файл: <code>snoozyvisuals-1.0.0.jar</code> · лицензия MIT</p>
+          <p class="muted" style="font-size:9px;margin-top:12px;text-align:center">Файл: <code>SnoozyVisuals-2.0.jar</code> · лицензия MIT</p>
         </div>
 
         <div class="card card-pad">
           <h3 class="h3" style="font-size:18px">Требования</h3>
           <div style="display:flex;flex-direction:column;gap:9px;margin-top:14px">
             ${[
+              ["Windows 10/11", "64-bit, только ПК"],
               ["Minecraft 1.21.4", "точно эта версия"],
               ["Fabric Loader", "0.16+ для 1.21.4"],
               ["Fabric API", "обязательная зависимость"],
               ["Java 21", "64-bit"],
-              ["2 ГБ RAM", "рекомендуется 4 ГБ"]
+              ["3–4 ГБ RAM", "сборка лёгкая, но Minecraft требует память"]
             ].map(([a,b]) => `<div style="display:flex;align-items:center;gap:9px;font-size:11.5px"><span style="color:var(--good)">${icon("check")}</span><span><b style="font-weight:650">${a}</b> <span class="muted">— ${b}</span></span></div>`).join("")}
           </div>
           <div class="hr" style="margin:18px 0"></div>
@@ -820,26 +851,22 @@ pages.download = () => ({
       <div class="section-head"><span class="eyebrow">Установка</span><h2 class="h2">Куда кидать jar</h2></div>
       <div class="steps reveal">
         <div class="step"><span class="step-num">01</span><h3>Открой папку mods</h3><p>Нажми <code>Win + R</code>, введи <code>%appdata%\\.minecraft\\mods</code> и нажми Enter. Папки нет — создай.</p></div>
-        <div class="step"><span class="step-num">02</span><h3>Положи два jar</h3><p><code>snoozyvisuals-1.0.0.jar</code> и <code>fabric-api-*.jar</code>. Ничего распаковывать не нужно.</p></div>
+        <div class="step"><span class="step-num">02</span><h3>Положи два jar</h3><p><code>SnoozyVisuals-2.0.jar</code> и <code>fabric-api-*.jar</code>. Ничего распаковывать не нужно.</p></div>
         <div class="step"><span class="step-num">03</span><h3>Запусти игру</h3><p>Выбери профиль <b>Fabric 1.21.4</b>. В игре нажми <b>Right Shift</b> — откроется ClickGUI.</p></div>
       </div>
 
       <div class="install-check reveal">
-        <div class="install-check-head"><b>Чек-лист установки</b><span id="installProgressLabel">0 / 5</span></div>
+        <div class="install-check-head"><b>Чек-лист установки</b><span id="installProgressLabel">0 / 6</span></div>
         <div class="install-check-progress"><i id="installProgress"></i></div>
         <div class="install-check-list">
+          <label><input type="checkbox" data-install="windows"> Windows 10/11</label>
           <label><input type="checkbox" data-install="version"> Minecraft 1.21.4</label>
           <label><input type="checkbox" data-install="loader"> Fabric Loader 0.16+</label>
           <label><input type="checkbox" data-install="api"> Fabric API в mods</label>
           <label><input type="checkbox" data-install="java"> Java 21 (64-bit)</label>
-          <label><input type="checkbox" data-install="jar"> snoozyvisuals-1.0.0.jar</label>
+          <label><input type="checkbox" data-install="jar"> SnoozyVisuals-2.0.jar</label>
         </div>
         <div style="margin-top:14px">
-          <div class="platform-tabs" id="platformTabs">
-            <button class="on" data-platform="win" type="button">Windows</button>
-            <button data-platform="mac" type="button">macOS</button>
-            <button data-platform="linux" type="button">Linux</button>
-          </div>
           <div class="copy-row"><code id="modsPath">%appdata%\\.minecraft\\mods</code><button class="icon-btn" id="copyModsPath" type="button" aria-label="Скопировать путь к mods">${icon("copy")}</button></div>
         </div>
       </div>
@@ -873,7 +900,7 @@ pages.docs = () => ({
   html: () => `
   <div class="page-enter">
     <section class="page-head wrap">
-      <span class="pill"><i></i> docs · v1.0.0</span>
+      <span class="pill"><i></i> docs · v2.0.0</span>
       <h1>Документация</h1>
       <p class="lead">Установка, первые шаги, клавиши, конфиги и ответы на частые вопросы.</p>
     </section>
@@ -892,9 +919,9 @@ pages.docs = () => ({
         <div class="docs-body" id="docsBody">
           <section class="doc-section" id="install">
             <h2>Установка</h2>
-            <p>SnoozyVisuals — клиентский мод для Fabric. Он не требует аккаунта и не меняет геймплей.</p>
+            <p>SnoozyVisuals — клиентский мод для Fabric с модулями и HUD. Сборка рассчитана на Windows 10/11; macOS и Linux не поддерживаются.</p>
             <h3>Что понадобится</h3>
-            <ul><li>Minecraft 1.21.4</li><li>Fabric Loader для 1.21.4</li><li>Fabric API</li><li>Java 21</li></ul>
+            <ul><li>Windows 10/11 (64-bit)</li><li>Minecraft 1.21.4</li><li>Fabric Loader для 1.21.4</li><li>Fabric API</li><li>Java 21</li></ul>
             <h3>Порядок действий</h3>
             <p>Скачай jar и Fabric API, затем положи оба файла в папку mods:</p>
             <div class="copy-row"><code>%appdata%\\.minecraft\\mods</code><button class="icon-btn" data-copy="mods" type="button">${icon("copy")}</button></div>
@@ -902,13 +929,15 @@ pages.docs = () => ({
           </section>
           <section class="doc-section" id="first-launch">
             <h2>Первый запуск</h2>
-            <p>Зайди в мир и нажми <span class="kbd">Right Shift</span>. Откроется ClickGUI с категориями HUD, Visual и Misc.</p>
+            <p>Зайди в мир и нажми <span class="kbd">Right Shift</span>. Откроется ClickGUI с пятью категориями.</p>
             <ul>
-              <li><b>HUD</b> — watermark, ArrayList, keystrokes, FPS.</li>
-              <li><b>Visual</b> — снегопад, темы, анимации.</li>
-              <li><b>Misc</b> — профили и конфиги.</li>
+              <li><b>Бой</b> — AutoSwap, ShiftTap и другие.</li>
+              <li><b>Движение</b> — Sprint, ClickGUI Walk, MovementHelper.</li>
+              <li><b>Отрисовка</b> — HitRange, TargetESP, Fullbright, Zoom, ViewModel, SkyChanger.</li>
+              <li><b>Игрок</b> — ElytraSwap, AutoAccept, ChatHelper, Waypoints, PotionTracker.</li>
+              <li><b>Другое</b> — UI, Elements, AllSkins, AuctionHelper и DiscordRPC.</li>
             </ul>
-            <p>Включи нужные модули и закрой меню. Настройки сохраняются автоматически.</p>
+            <p>HUD-элементы включаются через модуль <b>Elements</b>: Watermark, TargetHUD, PotionHUD, KeyBinds, Cooldowns, Scoreboard, LiveGUI и остальные. Настройки сохраняются автоматически.</p>
           </section>
           <section class="doc-section" id="keybinds">
             <h2>Клавиши</h2>
@@ -924,37 +953,25 @@ pages.docs = () => ({
           </section>
           <section class="doc-section" id="configs">
             <h2>Конфиги</h2>
-            <p>Конфиг хранится в <code>.minecraft/config/snoozyvisuals.json</code>. Его можно скопировать на другой ПК или сохранить как профиль.</p>
-            <pre>{
-  "theme": "midnight",
-  "snowfall": {
-    "enabled": true,
-    "density": 0.42,
-    "speed": 1.0
-  },
-  "hud": {
-    "watermark": true,
-    "arraylist": true,
-    "keystrokes": true,
-    "fps": true
-  }
-}</pre>
-            <p>Сгенерировать такой файл можно на странице <a href="/features" data-link style="color:var(--accent)">Возможности</a>.</p>
+            <p>Клиент хранит настройки в <code>.minecraft/crystallvisual/configs</code>. Каждый профиль — отдельный файл <code>.crystall</code>; формат создаёт и читает сам клиент.</p>
+            <div class="copy-row"><code>%appdata%\\.minecraft\\crystallvisual\\configs</code><button class="icon-btn" data-copy="configs" type="button">${icon("copy")}</button></div>
+            <p>Скопируй папку <code>crystallvisual</code> на другой ПК, чтобы перенести конфиги, темы и настройки HUD. Внутренний id мода — <code>crystallvisual-fabric</code>; он не менялся.</p>
+            <p>Список модулей для быстрого старта можно собрать на странице <a href="/features" data-link style="color:var(--accent)">Возможности</a>, но это демо, а не файл <code>.crystall</code>.</p>
           </section>
           <section class="doc-section" id="themes">
             <h2>Темы</h2>
-            <p>В моде четыре темы: Полночь, Карамельная трость, Сияние и Уютный камин. Они меняют акцент интерфейса, не трогая мир.</p>
-            <p>Выбрать тему можно в ClickGUI → Visual → Theme. Сайт тоже умеет менять акцент — попробуй карточки на главной.</p>
+            <p>В клиенте 12 тем ClickGUI: Frost, Graphite, Amethyst, Ocean, Rose, Emerald, Light, Purple, SnoozyVisuals, Neon, Dark Gray и Sunset. Они меняют акцент интерфейса, не трогая мир.</p>
+            <p>Выбрать тему можно в ClickGUI → Theme. На сайте карточки меняют только акцент страницы — это не темы мода.</p>
           </section>
           <section class="doc-section" id="faq">
             <h2>FAQ</h2>
             <div id="docsFaq">
               ${[
-                ["Это чит?", "Нет. Мод меняет только визуальные элементы: HUD, снег, темы и анимации. Он не даёт преимуществ в PvP."],
+                ["Это чит?", "В клиенте есть боевые модули (AutoSwap, ShiftTap и другие), поэтому на части серверов он может считаться запрещённым. Это не «только визуал»: проверь правила сервера перед использованием."],
                 ["Нужен ли аккаунт?", "Для игры — нет. Аккаунт на сайте нужен только для отзывов и истории скачиваний."],
-                ["Можно ли на сервер?", "Да, если сервер не запрещает клиентские визуальные моды. Уточни правила сервера."],
+                ["Можно ли на сервер?", "Только если правила сервера разрешают клиентские моды с боевыми функциями. Решение всегда за администрацией сервера."],
                 ["Где скачать Fabric API?", "На официальном сайте fabricmc.net. Ссылка есть на странице «Скачать»."],
-                ["Как удалить мод?", "Удали jar из папки mods и перезапусти игру. Конфиг можно оставить или удалить вручную."]
+                ["Как удалить мод?", "Удали jar из папки mods и перезапусти игру. Папку crystallvisual с конфигами можно оставить или удалить вручную."]
               ].map(([q,a]) => `<div class="acc"><button class="acc-head" type="button">${q}<span class="plus"></span></button><div class="acc-body"><div>${a}</div></div></div>`).join("")}
             </div>
           </section>
@@ -966,6 +983,7 @@ pages.docs = () => ({
     mountAccordions();
     $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.copy === "mods") copyText("%appdata%\\.minecraft\\mods");
+      if (b.dataset.copy === "configs") copyText("%appdata%\\.minecraft\\crystallvisual\\configs");
     }));
     const search = $("#docsSearch");
     if (search) {
@@ -1499,8 +1517,6 @@ function mountGuiSimulator() {
   try { mods = JSON.parse(localStorage.getItem("sv-modules") || "{}"); } catch {}
   MODULES.forEach((m) => { if (mods[m.id] === undefined) mods[m.id] = m.on; });
 
-  const activeCount = () => MODULES.filter((m) => mods[m.id]).length;
-
   const renderTabs = () => {
     tabs.innerHTML = CATS.map((c) => {
       const n = MODULES.filter((m) => m.cat === c).length;
@@ -1512,7 +1528,7 @@ function mountGuiSimulator() {
   const renderModules = () => {
     const list = MODULES.filter((m) => m.cat === cat && (!query || (m.name + " " + m.desc).toLowerCase().includes(query)));
     title.textContent = cat;
-    count.textContent = `${list.length} модулей`;
+    count.textContent = `${list.length} ${cat === "HUD" ? "элементов" : "модулей"}`;
     modulesBox.innerHTML = list.length ? list.map((m) => `
       <button class="gui-module ${mods[m.id] ? "on" : ""}" data-mod="${m.id}" type="button">
         <span class="mi">${m.icon === "snow" ? "❄" : m.icon === "spark" ? "✦" : m.icon === "layers" ? "≡" : m.icon === "keyboard" ? "⌨" : m.icon === "gauge" ? "◔" : m.icon === "palette" ? "◐" : m.icon === "layout" ? "▦" : m.icon === "play" ? "▶" : m.icon === "sliders" ? "⇔" : "•"}</span>
@@ -1531,14 +1547,16 @@ function mountGuiSimulator() {
 
   const updatePreview = () => {
     const on = (id) => !!mods[id];
+    const hud = MODULES.filter((m) => m.cat === "HUD" && on(m.id));
     $("#pvWm").style.display = on("watermark") ? "" : "none";
-    $("#pvKeys").style.display = on("keystrokes") ? "" : "none";
-    $("#pvFps").style.display = on("fps") ? "" : "none";
-    $("#pvSnow").style.display = on("snowfall") ? "" : "none";
+    $("#pvKeys").style.display = on("keybindshud") ? "" : "none";
+    $("#pvFps").style.display = on("coordinateshud") ? "" : "none";
+    $("#pvSnow").style.display = on("scoreboardhud") ? "" : "none";
     const al = $("#pvAl");
-    al.innerHTML = MODULES.filter((m) => m.cat === "HUD" && m.id !== "keystrokes" && m.id !== "fps" && on(m.id)).map((m) => `<span>${m.name}</span>`).join("");
-    al.style.display = on("arraylist") ? "" : "none";
-    $("#pvActive").textContent = `${activeCount()} active`;
+    const extra = hud.filter((m) => !["watermark", "keybindshud", "coordinateshud", "scoreboardhud"].includes(m.id));
+    al.innerHTML = extra.map((m) => `<span>${m.name}</span>`).join("");
+    al.style.display = extra.length ? "" : "none";
+    $("#pvActive").textContent = `${hud.length} HUD`;
   };
 
   $("#guiSearch")?.addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderModules(); });
@@ -1549,38 +1567,31 @@ function mountGuiSimulator() {
 function mountConfigGenerator() {
   const code = $("#configCode");
   if (!code) return;
-  const themeSelect = $("#configTheme");
-  if (themeSelect) themeSelect.value = localStorage.getItem("sv-theme") || "midnight";
   const gen = () => {
     const checked = $$("#configChecks input:checked").map((i) => i.value);
+    const picked = MODULES.filter((m) => checked.includes(m.id));
     const config = {
-      theme: themeSelect?.value || localStorage.getItem("sv-theme") || "midnight",
-      snowfall: checked.includes("snowfall"),
-      animations: checked.includes("animations"),
-      hud: {
-        watermark: checked.includes("watermark"),
-        arraylist: checked.includes("arraylist"),
-        keystrokes: checked.includes("keystrokes"),
-        fps: checked.includes("fps")
-      },
-      modules: Object.fromEntries(checked.map((id) => [id, true]))
+      client: "SnoozyVisuals",
+      version: "2.0.0",
+      demo: true,
+      modules: picked.filter((m) => m.cat !== "HUD").map((m) => m.name),
+      hud: picked.filter((m) => m.cat === "HUD").map((m) => m.name)
     };
     code.textContent = JSON.stringify(config, null, 2);
     return config;
   };
   gen();
-  $("#genConfig")?.addEventListener("click", () => { gen(); toast("Конфиг обновлён", "ok"); });
+  $("#genConfig")?.addEventListener("click", () => { gen(); toast("Список обновлён", "ok"); });
   $("#copyConfig")?.addEventListener("click", () => copyText(code.textContent));
   $("#downloadConfig")?.addEventListener("click", () => {
     const config = gen();
     const blob = new Blob([JSON.stringify(config, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "snoozyvisuals.json"; a.click();
+    a.href = url; a.download = "snoozyvisuals-2.0-modules.json"; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast("config.json скачан", "ok");
+    toast("Список модулей скачан", "ok");
   });
-  $("#configTheme")?.addEventListener("change", () => gen());
 }
 
 /* ---------- common mount ---------- */
@@ -1784,7 +1795,7 @@ function initDownloads() {
     const href = state.online ? "/api/download" : "assets/mod.jar";
     const a = document.createElement("a");
     a.href = href;
-    a.download = "snoozyvisuals-1.0.0.jar";
+    a.download = "SnoozyVisuals-2.0.jar";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1825,10 +1836,10 @@ function showOfflineBanner() {
 
 /* ---------- interactive layer ---------- */
 const LAB_PRESETS = {
-  cozy: { theme: "cozy", snow: 76, glow: 72, label: "Уют" },
-  midnight: { theme: "midnight", snow: 56, glow: 100, label: "Полночь" },
-  aurora: { theme: "aurora", snow: 88, glow: 94, label: "Сияние" },
-  candy: { theme: "candy", snow: 42, glow: 62, label: "Праздник" }
+  cozy: { theme: "cozy", snow: 76, glow: 72, label: "Sunset" },
+  midnight: { theme: "midnight", snow: 56, glow: 100, label: "Frost" },
+  aurora: { theme: "aurora", snow: 88, glow: 94, label: "Ocean" },
+  candy: { theme: "candy", snow: 42, glow: 62, label: "Rose" }
 };
 
 let labFpsTimer = null;
@@ -1980,7 +1991,7 @@ function initWinterLab() {
     if (led) led.textContent = btn.classList.contains("on") ? "ON" : "OFF";
     const active = $$("[data-lab-mod].on").length;
     const counter = $("#labActive");
-    if (counter) counter.textContent = `${active} active`;
+    if (counter) counter.textContent = `${active} HUD`;
   }));
   syncLabPreset();
   if (labFpsTimer) clearInterval(labFpsTimer);
@@ -1998,7 +2009,7 @@ let commandIndex = 0;
 function downloadMod() {
   const a = document.createElement("a");
   a.href = state.online ? "/api/download" : "assets/mod.jar";
-  a.download = "snoozyvisuals-1.0.0.jar";
+  a.download = "SnoozyVisuals-2.0.jar";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -2020,7 +2031,7 @@ function commandList() {
     group: "Страницы", label, hint, icon: ic, run: () => navigate(path)
   }));
   out.push(
-    { group: "Действия", label: "Скачать SnoozyVisuals 1.0.0", hint: "jar · 166 KB", icon: "download", shortcut: "D", run: downloadMod },
+    { group: "Действия", label: "Скачать SnoozyVisuals 2.0", hint: "jar · 31,5 MB", icon: "download", shortcut: "D", run: downloadMod },
     { group: "Действия", label: "Открыть настройки зимы", hint: "тема, снег, анимации", icon: "sliders", run: openSettings },
     { group: "Действия", label: "Устроить снегопад", hint: "разово, поверх страницы", icon: "snow", run: () => burstSnow(92) },
     { group: "Действия", label: "Скопировать ссылку на сайт", hint: location.host, icon: "copy", run: () => copyText(location.href) },
@@ -2210,24 +2221,9 @@ function initKeyLab() {
 
 /* download extras */
 function initDownloadExtras() {
-  const tabs = $$("#platformTabs button");
   const pathEl = $("#modsPath");
   if (!pathEl) return;
-  const paths = {
-    win: "%appdata%\\.minecraft\\mods",
-    mac: "~/Library/Application Support/minecraft/mods",
-    linux: "~/.minecraft/mods"
-  };
-  let platform = "win";
-  try { platform = localStorage.getItem("sv-platform") || platform; } catch {}
-  const setPlatform = (id) => {
-    platform = paths[id] ? id : "win";
-    pathEl.textContent = paths[platform];
-    tabs.forEach((b) => b.classList.toggle("on", b.dataset.platform === platform));
-    try { localStorage.setItem("sv-platform", platform); } catch {}
-  };
-  tabs.forEach((b) => b.addEventListener("click", () => setPlatform(b.dataset.platform)));
-  setPlatform(platform);
+  pathEl.textContent = "%appdata%\\.minecraft\\mods";
   const saved = (() => { try { return JSON.parse(localStorage.getItem("sv-install") || "{}"); } catch { return {}; } })();
   const checks = $$("[data-install]");
   const progress = $("#installProgress");
@@ -2256,21 +2252,19 @@ function initConfigExtras() {
   const code = $("#configCode");
   if (!code) return;
   const configPresets = {
-    minimal: { theme: "midnight", modules: ["watermark", "fps", "themes", "animations", "configs"] },
-    pvp: { theme: "midnight", modules: ["watermark", "arraylist", "keystrokes", "fps", "clickgui", "animations", "hudeditor", "profiles", "configs"] },
-    cozy: { theme: "cozy", modules: MODULES.map((m) => m.id).filter((id) => id !== "watermark2") },
-    full: { theme: "midnight", modules: MODULES.map((m) => m.id) }
+    minimal: ["watermark", "targethud", "keybindshud", "sprint", "fullbright"],
+    pvp: ["watermark", "targethud", "potionhud", "cooldownshud", "keybindshud", "autoswap", "shifttap", "sprint", "hitrange", "targetesp", "totemcounter"],
+    visual: ["watermark", "targethud", "potionhud", "norender", "chinahat", "fullbright", "zoom", "viewmodel", "motionblur", "skychanger", "superresolution"],
+    full: MODULES.map((m) => m.id)
   };
   const applyPreset = (id) => {
     const preset = configPresets[id];
     if (!preset) return;
     const checks = $$("#configChecks input");
-    checks.forEach((i) => { i.checked = preset.modules.includes(i.value); });
-    const theme = $("#configTheme");
-    if (theme) theme.value = preset.theme;
+    checks.forEach((i) => { i.checked = preset.includes(i.value); });
     $$("#configPresets [data-config-preset]").forEach((b) => b.classList.toggle("active", b.dataset.configPreset === id));
     $("#genConfig")?.click();
-    toast(`Конфиг: ${id}`, "ok");
+    toast(`Набор: ${id}`, "ok");
   };
   $$("#configPresets [data-config-preset]").forEach((b) => b.addEventListener("click", () => applyPreset(b.dataset.configPreset)));
   $("#configImport")?.addEventListener("change", async (event) => {
@@ -2279,15 +2273,18 @@ function initConfigExtras() {
     try {
       const text = await file.text();
       const data = JSON.parse(text);
-      if (data.theme && THEMES.some((t) => t.id === data.theme)) $("#configTheme").value = data.theme;
       const active = new Set();
-      if (data.modules && typeof data.modules === "object") Object.entries(data.modules).forEach(([id, on]) => { if (on) active.add(id); });
-      if (data.hud && typeof data.hud === "object") Object.entries(data.hud).forEach(([id, on]) => { if (on) active.add(id); });
-      if (data.snowfall !== false) active.add("snowfall");
-      if (data.animations !== false) active.add("animations");
-      $$("#configChecks input").forEach((i) => { i.checked = active.has(i.value) || (active.size === 0 && i.checked); });
+      const add = (value) => {
+        const m = MODULES.find((x) => x.id === String(value).toLowerCase() || x.name.toLowerCase() === String(value).toLowerCase());
+        if (m) active.add(m.id);
+      };
+      if (Array.isArray(data.modules)) data.modules.forEach(add);
+      else if (data.modules && typeof data.modules === "object") Object.entries(data.modules).forEach(([id, on]) => { if (on) add(id); });
+      if (Array.isArray(data.hud)) data.hud.forEach(add);
+      else if (data.hud && typeof data.hud === "object") Object.entries(data.hud).forEach(([id, on]) => { if (on) add(id); });
+      $$("#configChecks input").forEach((i) => { i.checked = active.has(i.value); });
       $("#genConfig")?.click();
-      toast("Конфиг импортирован", "ok");
+      toast("Список импортирован", "ok");
     } catch {
       toast("Не удалось прочитать JSON", "err");
     } finally {

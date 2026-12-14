@@ -12,7 +12,7 @@ const DB_FILE = path.join(DATA_DIR, "db.json");
 const JAR_FILE = path.join(PUBLIC, "assets", "mod.jar");
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
-const VERSION = "1.0.0";
+const VERSION = "2.0.0";
 const SESSION_TTL = 30 * 24 * 60 * 60 * 1000;
 const ADMIN_PASSWORD = process.env.SV_ADMIN_PASSWORD || "snoozy2026";
 
@@ -341,7 +341,7 @@ async function handleApi(req, res, url) {
     res.writeHead(200, {
       "Content-Type": "application/java-archive",
       "Content-Length": stat.size,
-      "Content-Disposition": 'attachment; filename="snoozyvisuals-1.0.0.jar"',
+      "Content-Disposition": 'attachment; filename="SnoozyVisuals-2.0.jar"',
       "Cache-Control": "no-store"
     });
     fs.createReadStream(JAR_FILE).pipe(res);
